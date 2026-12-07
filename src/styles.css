@@ -154,3 +154,16 @@
     color: var(--color-foreground);
   }
 }
+
+.calculator-host {
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+.calculator-frame {
+  display: block;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  border: 0;
+}

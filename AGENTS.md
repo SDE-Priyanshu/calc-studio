@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## App structure
+- Keep CalC's portable implementation in `public/CalC` as dependency-free HTML, CSS, and vanilla JavaScript; the `/` route embeds that entry so preview and standalone deployments share the same app.

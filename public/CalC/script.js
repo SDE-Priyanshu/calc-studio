@@ -416,3 +416,4 @@ initializeHistoryPanel();
 state.history = loadHistory();
 renderHistory();
 render();
+document.documentElement.dataset.calculatorReady = "true";
