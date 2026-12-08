@@ -34,7 +34,8 @@ public/CalC/
 ├── calculator-engine.js
 ├── README.md
 └── assets/
-    └── favicon.svg
+    ├── favicon.svg
+    └── screenshot-desktop.png
 
 tests/
 └── calculator-engine.test.mjs

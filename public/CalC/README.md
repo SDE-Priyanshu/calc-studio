@@ -25,7 +25,8 @@ CalC/
 ├── calculator-engine.js
 ├── README.md
 └── assets/
-    └── favicon.svg
+    ├── favicon.svg
+    └── screenshot-desktop.png
 ```
 
 `calculator-engine.js` keeps arithmetic parsing separate from `script.js`, which handles the interface and browser storage.
