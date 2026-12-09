@@ -15,14 +15,15 @@ The calculator itself is a standalone static app written with HTML5, CSS3, and v
 - Responsive desktop, tablet, and mobile layouts with an expandable mobile history panel.
 - Accessible button names, visible keyboard focus, and reduced-motion support.
 
-## Technologies
+## Technology stack
 
-- HTML5
-- CSS3 (custom properties, responsive layout, and built-in dark/light palettes)
-- Vanilla JavaScript ES modules
-- Node.js built-in test runner for the arithmetic engine only
+- **React 19** and **TanStack Start** with **TanStack Router** power the static site shell.
+- **Vite 8** builds the site; **Tailwind CSS 4** styles the shell.
+- **TypeScript** is used by the site shell and project tooling.
+- The portable calculator in `public/CalC` is plain **HTML5, CSS3, and vanilla JavaScript ES modules** with no runtime dependencies.
+- The arithmetic engine is tested with Node.js's built-in test runner.
 
-No third-party runtime libraries, APIs, authentication, or backend services are used by the calculator.
+The deployed site is a static SPA. The calculator itself has no API, authentication, database, or backend-service dependency.
 
 ## Project structure
 
@@ -80,7 +81,15 @@ Run the calculation-engine tests from the repository root:
 node --test tests/calculator-engine.test.mjs
 ```
 
-## Deploy to Vercel
+## Deploy to GitHub Pages
+
+The GitHub Actions workflow builds and deploys this repository to
+<https://sde-priyanshu.github.io/calc-studio/> on every push to `main`. In the
+repository settings, set **Pages → Build and deployment → Source** to **GitHub
+Actions**. The Vite base path is `/calc-studio/`; the build output is
+`dist/client`, including a `404.html` SPA fallback for refreshed deep links.
+
+## Deploy the standalone calculator to Vercel
 
 For a standalone deployment, import the repository and set the Vercel project **Root Directory** to `public/CalC`. Choose the **Other** framework preset, leave the build command empty, and use `.` as the output directory. Alternatively, deploy from inside `public/CalC` with the Vercel CLI.
 

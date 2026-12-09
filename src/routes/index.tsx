@@ -21,7 +21,7 @@ function Index() {
     <main className="calculator-host">
       <iframe
         className="calculator-frame"
-        src="/CalC/index.html"
+        src={`${import.meta.env.BASE_URL}CalC/index.html`}
         title="CalC Advanced Calculator"
       />
     </main>

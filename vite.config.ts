@@ -10,9 +10,19 @@
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
 export default defineConfig({
+  base: "/calc-studio/",
+  // GitHub Pages only serves static files; the server bundle is used only while
+  // prerendering the SPA shell and is not included in the published artifact.
+  nitro: false,
   tanstackStart: {
-    // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
-    // nitro/vite builds from this
-    server: { entry: "server" },
+    spa: {
+      enabled: true,
+      maskPath: "/",
+      prerender: {
+        // Emit the SPA shell as dist/client/index.html for static hosts.
+        outputPath: "/index",
+        crawlLinks: false,
+      },
+    },
   },
 });
